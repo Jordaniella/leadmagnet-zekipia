@@ -1,23 +1,21 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/app/providers";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
-  title: "Audit des 7 blocages IA | Diagnostic PME",
+  title: "Zekipia | Pubs Ads, vidéos IA et tunnels de vente automatisés",
   description:
-    "Quiz diagnostic premium pour identifier en 3 minutes les blocages IA d’une PME et obtenir un plan d’action 30 jours.",
+    "Des pubs Ads, des vidéos IA et des tunnels de vente automatisés, prêts à lancer. Et 45 outils IA et marketing à récupérer gratuitement.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr">
-      <body className={inter.variable}>
-        <Providers>{children}</Providers>
-      </body>
+      <body className={`${inter.variable} ${archivo.variable}`}>{children}</body>
     </html>
   );
 }
