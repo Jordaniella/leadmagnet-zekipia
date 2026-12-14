@@ -1,6 +1,18 @@
-# Audit des 7 blocages IA — Lead magnet interactif
+# Zekipia — Site de vente et lead magnets
 
-Application Next.js premium, responsive et en français pour transformer le lead magnet **“Audit des 7 blocages IA”** en expérience quiz / jeu diagnostic.
+Site Next.js en français :
+
+- `/` : site de vente (pubs Ads, vidéos IA, tunnels automatisés, 45 Outils Pépites)
+- `/mentions-legales`, `/cgv`, `/confidentialite` : pages légales à compléter
+
+## Modifier le contenu
+
+Textes, prix, liens de paiement, réseaux sociaux, vidéos et FAQ : `src/features/site/data/site.ts`.
+Tout ce qui manque s’affiche surligné entre [crochets] sur le site.
+
+Les visuels 3D fixes sont dans `public/visuels`. La scène animée du haut de page est dans `src/features/site/three/heroScene.ts`, et le logo vectorisé dans `src/features/site/data/logo.ts`.
+
+Pour recevoir les contacts du formulaire, définir `LEADS_WEBHOOK_URL` (Make, Zapier, n8n...) dans `.env.local` et chez l’hébergeur. Sans elle, le formulaire renvoie une erreur en production.
 
 ## Stack
 
@@ -34,7 +46,8 @@ npm run build
 src/
   app/                     Pages Next.js, layout, providers Redux, styles globaux
   components/ui/           Composants UI réutilisables premium
-  features/quiz/           Feature complète du diagnostic IA
+  features/site/           Site de vente : composants et contenu
+  features/quiz/           Ancien diagnostic IA, retiré du site (code conservé, aucune page ne l’utilise)
     components/            Landing, quiz, capture lead, résultats
     data/                  Contenu exact du quiz et bandes de scoring
     lib/                   Types et logique de scoring
@@ -43,4 +56,4 @@ src/
 
 ## Intégrations futures
 
-La capture lead stocke temporairement les données en `localStorage`. Le point de branchement API / webhook / CRM est isolé dans `persistLeadLocally` (`src/features/quiz/components/LeadCapture.tsx`). Une route `POST /api/leads` est également prévue comme point d’entrée serveur pour connecter ensuite une base cloud, un webhook, un CRM ou des analytics.
+La capture lead du quiz stocke temporairement les données en `localStorage`. Le point de branchement API / webhook / CRM est isolé dans `persistLeadLocally` (`src/features/quiz/components/LeadCapture.tsx`). La route `POST /api/leads`, utilisée par le site de vente, peut servir de point d’entrée.

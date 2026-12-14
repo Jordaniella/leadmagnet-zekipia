@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -16,13 +12,19 @@ html {
 
 body {
   min-height: 100vh;
-  background: #050606;
+  background: #070806;
   color: #fff;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 ::selection {
-  background: rgba(183, 249, 50, 0.28);
-  color: #fff;
+  background: #c1ff00;
+  color: #070806;
 }
 
 @layer utilities {
@@ -36,5 +38,51 @@ body {
 
   .focus-ring {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-limefit-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950;
+  }
+
+  .site-focus {
+    @apply focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-volt;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Archivo en version très large : la voix du site. */
+  .font-wide {
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .font-wide-medium {
+    font-stretch: 125%;
+    font-weight: 600;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 28px rgba(193, 255, 0, 0.3);
+  }
+}
+
+/* Les blocs montent en place au défilement, sans JavaScript ni contenu masqué ailleurs. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.15;
+    transform: translateY(56px) scale(0.97);
   }
 }
