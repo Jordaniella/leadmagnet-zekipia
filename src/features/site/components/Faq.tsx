@@ -1,5 +1,5 @@
 import { Mail, MessageCircle, Plus } from "lucide-react";
-import { Container, Logo, SectionTitle, glowButton } from "@/features/site/components/shared";
+import { Container, SectionTitle, glowButton } from "@/features/site/components/shared";
 import { faq, links } from "@/features/site/data/site";
 import { cn } from "@/lib/utils";
 
@@ -22,8 +22,7 @@ export function Faq() {
           ))}
         </div>
 
-        <div className="mx-auto mt-20 flex max-w-[620px] flex-col items-center justify-between gap-5 rounded-[2rem] border border-white/25 bg-night p-5 sm:flex-row sm:rounded-full sm:p-3 sm:pl-9">
-          <Logo className="h-12" />
+        <div className="mt-20 flex justify-center">
           <a href={links.whatsapp || `mailto:${links.email}`} className={cn(glowButton, "h-14 w-full px-8 sm:w-auto")}>
             <ContactIcon className="h-[1.1rem] w-[1.1rem]" aria-hidden />
             {links.whatsapp ? "Écris-moi sur WhatsApp" : "Écris-moi ta question"}
