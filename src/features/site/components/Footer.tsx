@@ -57,6 +57,22 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-pretty leading-relaxed text-mist">
               Pubs Ads, vidéos IA et tunnels de vente automatisés. Prêts à lancer.
             </p>
+            <a
+              href="https://extraordinaire.ai/fr/experts/jordana-justicia/"
+              title="Jordana Justicia · Extraordinaire"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-focus mt-6 inline-block rounded-lg transition-opacity hover:opacity-85"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- badge externe fourni par Extraordinaire */}
+              <img
+                src="https://extraordinaire.ai/badge/extraordinaire-member-fr-dark.png"
+                alt="Jordana Justicia, membre du réseau d’experts indépendants Extraordinaire"
+                width={236}
+                height={64}
+                loading="lazy"
+              />
+            </a>
           </div>
           <LinkColumn title="Les packs" items={packs} />
           <LinkColumn title="Gratuit et infos" items={free} />
